@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+@theme inline{
+    --color-background:     #0f0f0f;
+    --color-foreground:     #ffffff;
+    --color-grey-6:         #0f0f0f;
+    --color-grey-10:        #1a1a1a;
+    --color-grey-12:        #1f1f1f;
+    --color-grey-15:        #262626;
+    --color-grey-20:        #333333;
+    --color-grey-25:        #404040;
+    --color-grey-30:        #4c4c4c;
+    --color-grey-40:        #666666;
+    --color-white-50:       #808080;
+    --color-white-55:       #8c8c8c;
+    --color-white-60:       #999999;
+    --color-white-65:       #a6a6a6;
+    --color-white-70:       #b3b3b3;
+    --color-white-75:       #bfbfbf;
+    --color-white-80:       #cccccc;
+    --color-white-90:       #e6e6e6;
+
+    --font-sora: "Sora", system-ui, sans-serif;
+    --font-sans: var(--font-sora);
+
+    --line-height-normal: 150%;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+    :root {
+        color: var(--color-foreground);
+        background-color: var(--color-background);
+        font-family: var(--font-sans);
+        line-height: var(--line-height-normal);
+    }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    p, li, h1, h2, h3, h4, h5, h6, .prose :where(p):not(:where([class~="not-prose"] *)) {
+        line-height: var(--line-height-normal);
+    }
 }
